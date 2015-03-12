@@ -1,6 +1,23 @@
 Welcome to the dicoogle wiki!
 
+# Development workflow conventions
 
+**Main Branches**
+
+| Name | Category | Description |
+|----------|--------------|------------------------------------------------------------------------|
+| master | Release's Branch | Dedicated to stable and tested releases |
+| dev | Development Branch | Dedicated to tested functionality and bug fixes |
+| other branches |  | Dedicated to the remaining development stages |
+
+**Add your contribution to a separate branch**
+* Fork your contributions direcly from dev branch
+* Allways follow our branch naming conventions
+* Allways check for pre-existing branches that might be suitable to hold your constributions
+
+**Do not merge your contribution direcly to /dev or /master**
+* Allways create a pull request, other peer will test and merge your contributions
+* Pull requests should allways target /dev
 
 # Branch naming conventions
 
