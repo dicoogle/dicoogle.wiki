@@ -11,13 +11,13 @@ Welcome to the dicoogle wiki!
 | other branches |  | Dedicated to the remaining development stages |
 
 **Add your contribution to a separate branch**
-* Fork your contributions direcly from dev branch
-* Allways follow our branch naming conventions
-* Allways check for pre-existing branches that might be suitable to hold your constributions
+* Fork your contributions directly from dev branch
+* Always follow our branch naming conventions
+* Always check for per-existing branches that might be suitable to hold your contributions
 
-**Do not merge your contribution direcly to /dev or /master**
-* Allways create a pull request, other peer will test and merge your contributions
-* Pull requests should allways target /dev
+**Do not merge your contributions directly to /dev or /master**
+* Always create a pull request, other peer will test and merge your contributions
+* Pull requests should always target /dev
 
 # Branch naming conventions
 
