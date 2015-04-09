@@ -7,17 +7,17 @@ Welcome to the dicoogle wiki!
 | Name | Category | Description |
 |----------|--------------|------------------------------------------------------------------------|
 | master | Release's Branch | Dedicated to stable and tested releases |
-| dev | Development Branch | Dedicated to tested functionality and bug fixes |
+| dev | Development Branch | Dedicated to tested functionality and bug fixing |
 | other branches |  | Dedicated to the remaining development stages |
 
 **Add your contribution to a separate branch**
-* Fork your contributions directly from dev branch
+* Fork your contributions directly from the _dev_ branch
 * Always follow our branch naming conventions
 * Always check for per-existing branches that might be suitable to hold your contributions
 
-**Do not merge your contributions directly to /dev or /master**
-* Always create a pull request, other peer will test and merge your contributions
-* Pull requests should always target /dev
+**Do not merge your contributions directly to /_dev_ or /_master_**
+* Always create a pull request, other peers will test and merge your contributions
+* Pull requests should always target /_dev_
 
 # Branch naming conventions
 
@@ -33,7 +33,7 @@ The possible categories are listed below.
 | imp | Improvement on already existing features |
 | new | New features being added |
 | wip | Works in progress - Big features that take long to implement and will probably hang there |
-| junk| Throwaway branch created to experimentation|
+| junk| Throwaway branch, created for experimentations|
 
 The name should be concise, and directly represent what the branch solves.
 
