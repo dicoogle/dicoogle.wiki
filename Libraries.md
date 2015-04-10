@@ -11,3 +11,4 @@ The following libraries are accepted dependencies in Dicoogle. Do not include ne
 | [Jackson](http://wiki.fasterxml.com/JacksonHome) | JSON/XML handler                                    |
 | [Guava](https://github.com/google/guava)         | Nice java collections                               |
 | [Restlet](restlet.com)                           | REST web service development framework and API      |
+| [Jetty Servlet API](http://eclipse.org/jetty/)   | Server-specific Web service API                     |
