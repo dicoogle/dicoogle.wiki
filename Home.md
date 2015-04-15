@@ -2,7 +2,7 @@ Welcome to the dicoogle wiki!
 
 # Development workflow conventions
 
-**Main Branches**
+### Main Branches
 
 | Name | Category | Description |
 |----------|--------------|------------------------------------------------------------------------|
@@ -19,7 +19,7 @@ Welcome to the dicoogle wiki!
 * Always create a pull request, other peers will test and merge your contributions
 * Pull requests should always target /_dev_
 
-# Branch naming conventions
+### Branch naming conventions
 
 Each branch name is composed of the following:
 
@@ -46,3 +46,12 @@ bug/fixeditdb
 new/statistics
 
 junk/tryingboostrap3
+
+### Library Dependencies
+
+All dependencies are managed through maven. Before adding a new dependency, make sure that the functionality is not listed in the [[Libraries]] section. We wish to avoid creating dependencies.
+
+### Logging
+
+Use **slf4j** for all logging purposes, rather than interfacing with `java.util.logging` or `log4j` directly.
+
