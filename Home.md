@@ -1,6 +1,6 @@
-Welcome to the dicoogle wiki!
+Welcome to the Dicoogle wiki!
 
-# Development workflow conventions
+# Development guidelines
 
 ### Main Branches
 
@@ -46,6 +46,10 @@ bug/fixeditdb
 new/statistics
 
 junk/tryingboostrap3
+
+### Character Encoding
+
+Use UTF-8 character encoding for all source code. Some adjustments in your IDE of choice may be required.
 
 ### Library Dependencies
 
