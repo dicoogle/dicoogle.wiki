@@ -32,7 +32,9 @@ Sample:
 Expression Combination:  
 `?advq=StudyDate:[20141101 TO 20141103]  AND Modality:CT`  
 
-**Result - JSON**: [QIDO](ftp://medical.nema.org/medical/dicom/final/sup166_ft5.pdf)
+**Result - JSON**:
+
+`{ results: {uri: string, fields: object} }`
 
 #### Dump:
 
