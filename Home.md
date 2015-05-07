@@ -53,7 +53,7 @@ Use UTF-8 character encoding for all source code. Some adjustments in your IDE o
 
 ### Library Dependencies
 
-All dependencies are managed through maven. Before adding a new dependency, make sure that the functionality is not listed in the [[Libraries]] section. We wish to avoid creating dependencies.
+All dependencies are managed through maven. Before adding a new dependency, make sure that the functionality is not listed in the [[Libraries]] section. We wish to avoid creating superfluous dependencies.
 
 ### Logging
 
