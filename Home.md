@@ -57,5 +57,5 @@ All dependencies are managed through maven. Before adding a new dependency, make
 
 ### Logging
 
-Use **slf4j** for all logging purposes, rather than interfacing with `java.util.logging` or `log4j` directly.
-
+Use **slf4j** for all logging purposes, rather than interfacing with `java.util.logging` or `log4j` directly. All pieces of advice regarding the use of slf4j apply (see the [FAQ](http://www.slf4j.org/faq.html)).
+Restrict `ERROR` level log instructions to situations where something critical occurred in the application, often associated to bugs in the software, and that should be attended by an administrator.
