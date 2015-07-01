@@ -47,6 +47,17 @@ new/statistics
 
 junk/tryingboostrap3
 
+### Issue Label Conventions
+
+The following list states a small description of this project's issue labels. All collaborators are advised to rely on these definitions.
+
+- `bug` : should be used for any anomaly present in the project
+- `enhancement` : any improvement or optimization to existing features and code base can be labeled as an enhancement
+- `feature request` : new features not previously established or planned can be posted with this label
+- `duplicate` : similar to `inactive` or `wontfix`, should be used for issues already being addressed in another one (a reference to the original issue should be included before closing).
+
+The `high priority`, `normal priority` and `low priority` labels are disjoint and represent how important the issue is in the project.
+
 ### Character Encoding
 
 Use UTF-8 character encoding for all source code. Some adjustments in your IDE of choice may be required.
