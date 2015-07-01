@@ -4,11 +4,11 @@ Welcome to the Dicoogle wiki!
 
 ### Main Branches
 
-| Name | Category | Description |
-|----------|--------------|------------------------------------------------------------------------|
-| master | Release's Branch | Dedicated to stable and tested releases |
-| dev | Development Branch | Dedicated to tested functionality and bug fixing |
-| other branches |  | Dedicated to the remaining development stages |
+| Name           | Category           | Description                                      |
+|----------------|--------------------|--------------------------------------------------|
+| master         | Release's Branch   | Dedicated to stable and tested releases          |
+| dev            | Development Branch | Dedicated to tested functionality and bug fixing |
+| other branches |                    | Dedicated to the remaining development stages    |
 
 **Add your contribution to a separate branch**
 * Fork your contributions directly from the _dev_ branch
@@ -54,9 +54,15 @@ The following list states a small description of this project's issue labels. Al
 - `bug` : should be used for any anomaly present in the project
 - `enhancement` : any improvement or optimization to existing features and code base can be labeled as an enhancement
 - `feature request` : new features not previously established or planned can be posted with this label
+- `in progress` : use this label on pull requests holding an incomplete solution, or for durable issues in the middle of development
+- `in discussion` : used in issues containing a discussion on a particular feature or improvement, rather than a single well-defined proposal
+- `help wanted` : can be used by a collaborator requesting for assistance in its resolution
+- `question` : can be used by an issue essentially formed by a question, or one containing a question that must be answered before any other procedure related to the issue can take place
+- `invalid` : used for issues or pull requests that propose nothing relevant or useful to the project
+- `wontfix` : used for no-problems or other issues that should never be fixed
 - `duplicate` : similar to `inactive` or `wontfix`, should be used for issues already being addressed in another one (a reference to the original issue should be included before closing).
 
-The `high priority`, `normal priority` and `low priority` labels are disjoint and represent how important the issue is in the project.
+The `high priority`, `normal priority` and `low priority` labels are disjoint and represent how important the issue is in the project. These are not mandatory and can be applied later on by a project maintainer or the development leader.
 
 ### Character Encoding
 
