@@ -72,3 +72,7 @@ Obtain the list of providers (plugins) installed in the system.
  - _type_ : String -- the type of providers, one of "query", "storage", "index" or "web services" (default is "query")
  - _enable_ : Boolean -- whether to only show enabled providers (default is **true**)
 
+Examples:
+http://localhost:9000/#/search?query=antonio
+http://localhost:9000/#/image?SOPInstanceUID=1.2.392.200036.9116.4.1.5055.1166.7.3007.1.131017
+http://localhost:9000/#/dump?SOPInstanceUID=1.2.392.200036.9116.4.1.5055.1166.7.3007.1.131017
