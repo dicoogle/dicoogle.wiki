@@ -2,7 +2,7 @@
 
 ## Update the version
 
-All this operations has to be executed in master branch.
+All these operations has to be executed in the **master** branch.
 
 ### Git
 
@@ -10,6 +10,6 @@ When you intend to release, you need to do a tag.
 
 ### Maven
 
-## Deployment to maven server the SDK
+## Deploy the SDK to our maven server
 
-## Create installers.
+## Create installers
