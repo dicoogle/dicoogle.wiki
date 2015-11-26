@@ -57,7 +57,7 @@ The following list states a small description of this project's issue labels. Al
 - `in progress` : use this label on pull requests holding an incomplete solution, or for durable issues in the middle of development
 - `in discussion` : used in issues containing a discussion on a particular feature or improvement, rather than a single well-defined proposal
 - `help wanted` : can be used by a collaborator requesting for assistance in its resolution
-- `question` : can be used by an issue essentially formed by a question, or one containing a question that must be answered before any other procedure related to the issue can take place
+- `feedback-request` : can be used by an issue essentially formed by a request for feedback, such as a question, or one containing a matter that must be answered before any other procedure related to the issue can take place
 - `invalid` : used for issues or pull requests that propose nothing relevant or useful to the project
 - `wontfix` : used for no-problems or other issues that should never be fixed
 - `duplicate` : similar to `inactive` or `wontfix`, should be used for issues already being addressed in another one (a reference to the original issue should be included before closing).
