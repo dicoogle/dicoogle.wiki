@@ -4,11 +4,11 @@ Welcome to the Dicoogle wiki!
 
 ### Main Branches
 
-| Name           | Category           | Description                                      |
-|----------------|--------------------|--------------------------------------------------|
-| master         | Release's Branch   | Dedicated to stable and tested releases          |
-| dev            | Development Branch | Dedicated to tested functionality and bug fixing |
-| other branches |                    | Dedicated to the remaining development stages    |
+| Name           | Category           | Description                                        |
+|----------------|--------------------|----------------------------------------------------|
+| master         | Release's Branch   | Dedicated to stable and tested releases            |
+| dev            | Development Branch | Dedicated to tested functionality and new features |
+| other branches |                    | Dedicated to the remaining development stages      |
 
 **Add your contribution to a separate branch**
 * Fork your contributions directly from the _dev_ branch
