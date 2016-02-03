@@ -7,5 +7,7 @@ In order to integrate additional features over Dicoogle, you may create your own
 - **Query** plugins provide a means of querying the indexed data. Often a query provider is coupled with a particular indexer, and are bundled together in the plugin set.
 - **Jetty Service** plugins support the attachment of Eclipse jetty servlets, so as to host new web services in Dicoogle.
 - **Web Service** plugins contain a Restlet server resource that can be attached to Dicoogle, also for hosting web services.
+- **Web User Interface Plugins**, unlike other kinds of plugins, are developed in JavaScript and provide new UI components that are automatically loaded into Dicoogle's web application. For further details, see the [Dicoogle Web Core](https://github.com/bioinformatics-ua/dicoogle/tree/master/webcore/README.md) documentation.
 
-_Graphical_ plugins, which are based on Java Swing components, are currently deprecated. For the Web UI plugin system, see the [Dicoogle Web Core](https://github.com/bioinformatics-ua/dicoogle/tree/imp/webUIplugin/dicoogle-webcore).
+
+_Graphical_ plugins, which are based on Java Swing components, are obsolete. 
