@@ -65,7 +65,7 @@ The following list states a small description of this project's issue labels. Al
 
 The `high priority`, `medium priority` and `low priority` labels are disjoint and represent how important the issue is in the project. These are not mandatory and can be applied later on by a project maintainer or the development leader.
 
-Furthermore, one should use `dicoogle-core`, `sdk` and `webapp` to categorize which component the issue concerns to.
+Furthermore, one should use `dicoogle-core`, `sdk` and `webapp` to categorize which component the issue relates to.
 
 ### Character Encoding
 
