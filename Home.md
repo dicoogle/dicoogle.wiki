@@ -21,7 +21,7 @@ Welcome to the Dicoogle wiki!
 
 ### Branch naming conventions
 
-Each branch name is composed of the following:
+We have a convention for naming branches in the original repository, which we only enforce to members of PT.UA Bioinformatics or BMD Software. Each branch name is composed of the following:
 
 **category**/_name_
 
@@ -33,7 +33,7 @@ The possible categories are listed below.
 | imp | Improvement on already existing features |
 | new | New features being added |
 | wip | Works in progress - Big features that take long to implement and will probably hang there |
-| junk| Throwaway branch, created for experimentations|
+| junk| Throwaway branch, created for experiments |
 
 The name should be concise, and directly represent what the branch solves.
 
@@ -51,25 +51,25 @@ junk/tryingboostrap3
 
 The following list states a small description of this project's issue labels. All collaborators are advised to rely on these definitions.
 
+- `easy` : used for issues that should be easy to resolve (good for undergraduates or outsiders to contribute to Dicoogle)
 - `bug` : should be used for any anomaly present in the project
 - `enhancement` : any improvement or optimization to existing features and code base can be labeled as an enhancement
 - `feature request` : new features not previously established or planned can be posted with this label
 - `in progress` : use this label on pull requests holding an incomplete solution, or for durable issues in the middle of development
 - `in discussion` : used in issues containing a discussion on a particular feature or improvement, rather than a single well-defined proposal
 - `help wanted` : can be used by a collaborator requesting for assistance in its resolution
-- `easy` : used for issues that should be easy to resolve (good for undergraduates or outsiders to contribute to Dicoogle)
-- `feedback-request` : can be used by an issue essentially formed by a request for feedback, such as a question, or one containing a matter that must be answered before any other procedure related to the issue can take place
+- `feedback-request` : can be used when an issue requesting for feedback from collaborators, containing a matter that must be answered before any other procedure related to the issue can take place
 - `invalid` : used for issues or pull requests that propose nothing relevant or useful to the project
 - `wontfix` : used for no-problems or other issues that should never be fixed
 - `duplicate` : similar to `inactive` or `wontfix`, should be used for issues already being addressed in another one (a reference to the original issue should be included before closing).
 
 The `high priority`, `medium priority` and `low priority` labels are disjoint and represent how important the issue is in the project. These are not mandatory and can be applied later on by a project maintainer or the development leader.
 
-Furthermore, one should use `dicoogle-core`, `sdk` and `webapp` to categorize which component the issue relates to.
+Furthermore, we also categorize issues depending on which component the issue relates to: `dicoogle-core`, `sdk` and `webapp`.
 
 ### Character Encoding
 
-Use UTF-8 character encoding for all source code. Some adjustments in your IDE of choice may be required.
+Use UTF-8 character encoding for all source code. Some adjustments in your IDE of choice may be required. Although we do not enforce a particular kind of indentation, please attempt to use the same indentation as the one present in the same file.
 
 ### Library Dependencies
 
