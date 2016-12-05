@@ -12,16 +12,16 @@ Welcome to the Dicoogle wiki!
 
 **Add your contribution to a separate branch**
 * Fork your contributions directly from the _dev_ branch
-* Always follow our branch naming conventions
-* Always check for per-existing branches that might be suitable to hold your contributions
+* Prefer to follow our branch naming conventions
+* Always check for pre-existing branches that might be suitable to hold your contributions
 
-**Do not merge your contributions directly to /_dev_ or /_master_**
+**If you're a collaborator, do not merge your contributions directly to /_dev_ or /_master_**
 * Always create a pull request, other peers will test and merge your contributions
 * Pull requests should always target /_dev_
 
 ### Branch naming conventions
 
-We have a convention for naming branches in the original repository, which we only enforce to members of PT.UA Bioinformatics or BMD Software. Each branch name is composed of the following:
+We have a convention for naming branches in the original repository, which we enforce to members of PT.UA Bioinformatics or BMD Software. Each branch name is composed of the following:
 
 **category**/_name_
 
@@ -69,7 +69,7 @@ Furthermore, we also categorize issues depending on which component the issue re
 
 ### Character Encoding
 
-Use UTF-8 character encoding for all source code. Some adjustments in your IDE of choice may be required. Although we do not enforce a particular kind of indentation, please attempt to use the same indentation as the one present in the same file.
+Use UTF-8 character encoding for all source code. Some adjustments in your IDE of choice may be required. Although we do not enforce a particular kind of indentation, please attempt to use the same indentation as the one presented in the same file.
 
 ### Library Dependencies
 
@@ -78,5 +78,5 @@ All dependencies are managed through maven. Before adding a new dependency, make
 ### Logging
 
 Use **slf4j** for all logging purposes, rather than interfacing with `java.util.logging` or `log4j` directly. All pieces of advice regarding the use of slf4j apply (see the [FAQ](http://www.slf4j.org/faq.html)).
-Avoid performing concatenations in the logged text (e.g. `logger.info("Status: " + status);`), in favour of template matching (e.g. `logger.info("Status: {}", status);`).
+Avoid performing concatenations in the logged text (e.g. do not write `logger.info("Status: " + status);`); use template matching instead (e.g. `logger.info("Status: {}", status);`).
 Restrict `ERROR` level log instructions to situations where something critical occurred in the application, often associated to bugs in the software, and that should be attended by an administrator.
