@@ -78,5 +78,5 @@ All dependencies are managed through maven. Before adding a new dependency, make
 ### Logging
 
 Use **slf4j** for all logging purposes, rather than interfacing with `java.util.logging` or `log4j` directly. All pieces of advice regarding the use of slf4j apply (see the [FAQ](http://www.slf4j.org/faq.html)).
-Avoid performing concatenations in the logged text (e.g. do not write `logger.info("Status: " + status);`); use template matching instead (e.g. `logger.info("Status: {}", status);`).
+Avoid performing concatenations in the logged text (i.e. do _not_ write `logger.info("Status: " + status);`); use template matching instead (e.g. `logger.info("Status: {}", status);`).
 Restrict `ERROR` level log instructions to situations where something critical occurred in the application, often associated to bugs in the software, and that should be attended by an administrator.
