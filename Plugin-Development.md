@@ -23,7 +23,8 @@ Interactions with the core platform are made via the [`PlatformInterface`](https
 In order to obtain this platform interface, plugins (or the plugin set) need to implement the interface [`PlatformCommunicatorInterface`](https://github.com/bioinformatics-ua/dicoogle/blob/master/sdk/src/main/java/pt/ua/dicoogle/sdk/core/PlatformCommunicatorInterface.java). The method `setPlatformProxy` declared therein behaves like a callback, which will be called by the platform shortly after the plugin is loaded. Usually, plugins can simply pass the argument into an attribute for future use:
 
 ```java
-public class MyQueryPlugin implements QueryInterface, PlatformCommunicatorInterface
+public class MyQueryPlugin 
+        implements QueryInterface, PlatformCommunicatorInterface
     private DicooglePlatformInterface platform;
 
     // ... other content
@@ -32,3 +33,85 @@ public class MyQueryPlugin implements QueryInterface, PlatformCommunicatorInterf
         this.platform = platform;
     }
 ```
+
+### How do I query for DICOM meta-data?
+
+There should be at least one DIM content provider in a deployed instance of Dicoogle. Let us assume that the plugin is named "lucene". First retrieve the appropriate `QueryInterface`, then call the query method with the intended query. For DICOM meta-data providers, the query should follow the Apache Lucene query language.
+
+```
+QueryInterface provider = this.platform.getQueryPlugin("lucene");
+Iterable<SearchResult> results = provider.query("Modality:CT AND AXIAL");
+for (SearchResult res: results) {
+   // use results
+}
+```
+
+The outcome is a sequence of search results, which is possibly lazy. You should not traverse the outcome more than once. In order to manipulate the list further, please save the results into a list such as `ArrayList`.
+
+At the moment, plugins that rely on DICOM content are recommended to support a configurable DIM query source, rather than hard-coding "lucene" as the provider.
+
+### How do I access files in storage?
+
+Dicoogle provides an abstraction for accessing files from any kind of data source. Instead of using standard Java I/O APIs, plugins should retrieve the appropriate storage interface ([`StorageInterface`](https://github.com/bioinformatics-ua/dicoogle/blob/master/sdk/src/main/java/pt/ua/dicoogle/sdk/StorageInterface.java) class). Once with the intended storage, the method `at` can be used to obtain a sequence of all files at the given location.
+
+```
+URI uri = ...;
+StorageInterface store = this.platform.getStorageForSchema(uri);
+Iterable<StorageInputStream> files = store.at(uri);
+```
+
+[`StorageInputStream`](https://github.com/bioinformatics-ua/dicoogle/blob/master/sdk/src/main/java/pt/ua/dicoogle/sdk/StorageInputStream.java) is an abstraction for files in a storage (like a blob of data, not necessarily in the file system), from which a raw input stream can be retrieved.
+
+### What if I want to retrieve a file by SOPInstanceUID?
+
+First query the DIM provider for the file with that UID, then retrieve the URI from the search result:
+
+```
+QueryInterface dimProvider = this.platform.getQueryProviderByName("lucene", true);
+Iterator<SearchResult>> results = dimProvider.("SOPInstanceUID:1.2.3.4").iterator();
+if (results.hasNext()) {
+    SearchResult res = results.next();
+    URI uri = res.getURI();
+    Iterable<StorageInputStream> files = this.platform.getStorageForSchema(uri).at(uri);
+    // use files
+} else {
+    // no such file
+}
+```
+
+### How do I read and write settings?
+
+All plugins and plugin sets implement the method [`setSettings`](https://github.com/bioinformatics-ua/dicoogle/blob/master/sdk/src/main/java/pt/ua/dicoogle/sdk/DicooglePlugin.java#L73), which is also similar to a callback. The platform will call this method with a configuration holder after instantiation.
+
+A typical implementation of this method should save the configuration holder to an attribute and check that the settings are ok. Fetching the actual settings currently yields an Apache Commons 1.x `XmlConfiguration` object (a user guide can be read [here](https://commons.apache.org/proper/commons-configuration/userguide_v1.10/user_guide.html)). The method may also write missing fields with default values.
+
+```
+@Override
+public void setSettings(ConfigurationHolder configurationHolder) {
+    this.settings = configurationHolder;
+
+    XmlConfiguration configuration = this.settings.getConfiguration();
+
+    try {
+        // required field, will throw if missing
+        String uid = configuration.getString("service-uid");
+    } catch (RuntimeException ex) {
+        logger.warn("Failed to configure plugin: required fields are missing!", ex);
+    }
+
+    // optional field, default is 1
+    int numResources = configuration.getInt("num-resources", 1);
+    configuration.setProperty("num-resources", numResources); // write field
+
+    try {
+        configuration.save();
+    } catch (ConfigurationException ex) {
+        logger.warn("Failed to save configurations!", ex);
+    }
+    this.uid = uid;
+    this.numResources = numResources;
+}
+```
+
+Also note that, in the latest version of Dicoogle, the plugin will be disabled if this method throws an unchecked exception.
+
