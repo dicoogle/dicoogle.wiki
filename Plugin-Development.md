@@ -38,7 +38,7 @@ public class MyQueryPlugin
 
 There should be at least one DIM content provider in a deployed instance of Dicoogle. Let us assume that the plugin is named "lucene". First retrieve the appropriate `QueryInterface`, then call the query method with the intended query. For DICOM meta-data providers, the query should follow the Apache Lucene query language.
 
-```
+```java
 QueryInterface provider = this.platform.getQueryPlugin("lucene");
 Iterable<SearchResult> results = provider.query("Modality:CT AND AXIAL");
 for (SearchResult res: results) {
@@ -54,7 +54,7 @@ At the moment, plugins that rely on DICOM content are recommended to support a c
 
 Dicoogle provides an abstraction for accessing files from any kind of data source. Instead of using standard Java I/O APIs, plugins should retrieve the appropriate storage interface ([`StorageInterface`](https://github.com/bioinformatics-ua/dicoogle/blob/master/sdk/src/main/java/pt/ua/dicoogle/sdk/StorageInterface.java) class). Once with the intended storage, the method `at` can be used to obtain a sequence of all files at the given location.
 
-```
+```java
 URI uri = ...;
 StorageInterface store = this.platform.getStorageForSchema(uri);
 Iterable<StorageInputStream> files = store.at(uri);
@@ -66,7 +66,7 @@ Iterable<StorageInputStream> files = store.at(uri);
 
 First query the DIM provider for the file with that UID, then retrieve the URI from the search result:
 
-```
+```java
 QueryInterface dimProvider = this.platform.getQueryProviderByName("lucene", true);
 Iterator<SearchResult>> results = dimProvider.("SOPInstanceUID:1.2.3.4").iterator();
 if (results.hasNext()) {
@@ -85,7 +85,7 @@ All plugins and plugin sets implement the method [`setSettings`](https://github.
 
 A typical implementation of this method should save the configuration holder to an attribute and check that the settings are ok. Fetching the actual settings currently yields an Apache Commons 1.x `XmlConfiguration` object (a user guide can be read [here](https://commons.apache.org/proper/commons-configuration/userguide_v1.10/user_guide.html)). The method may also write missing fields with default values.
 
-```
+```java
 @Override
 public void setSettings(ConfigurationHolder configurationHolder) {
     this.settings = configurationHolder;
