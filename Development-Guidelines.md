@@ -1,4 +1,4 @@
-Welcome to the Dicoogle wiki!
+Welcome to the Dicoogle wiki! This section is used to keep guidelines and tips to software development related with Dicoogle. 
 
 # Development guidelines
 
