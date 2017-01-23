@@ -1,12 +1,13 @@
 # Developing Dicoogle Plugins
 
-In order to integrate additional features over Dicoogle, you may create your own `PluginSet`. A PluginSet is a composition of plugins developed with the intent of supporting a given functionality. There are 5 particular types of plugins:
+Dicoogle is extendable in deployment time, thanks to its plugin-based architecture.
+In order to integrate additional features over Dicoogle, you may create your own plugin set. A `PluginSet` is a composition of plugins developed with the intent of supporting a given functionality. There are 5 particular types of plugins:
 
 - **Storage** plugins are responsible for storing and retrieving data. A basic implementation would keep files in the local file system, but Dicoogle can be extended to support remote storage with plugins of this type.
 - **Indexer** plugins implement index generation. A fully deployed instance of Dicoogle should have at least one DICOM indexer.
 - **Query** plugins provide a means of querying the indexed data. Often a query provider is coupled with a particular indexer, and are bundled together in the plugin set.
 - **Jetty Service** plugins support the attachment of Eclipse jetty servlets, so as to host new web services in Dicoogle.
-- **Web Service** plugins contain a Restlet server resource that can be attached to Dicoogle, also for hosting web services.
+- **Rest Web Service** plugins contain a Restlet server resource that can be attached to Dicoogle, also for hosting web services.
 - **Web User Interface Plugins**, unlike other kinds of plugins, are developed in JavaScript and provide new UI components that are automatically loaded into Dicoogle's web application. For further details, see the [Dicoogle Web Core](https://github.com/bioinformatics-ua/dicoogle/tree/master/webcore/README.md) documentation.
 
 
@@ -15,6 +16,11 @@ _Graphical_ plugins, which were based on Java Swing components, are currently ob
 ## Frequently Asked Questions
 
 Here is a list of tasks frequently performed when developing plugins for Dicoogle.
+
+### How are plugins registered in the platform?
+
+As mentioned above, this is done with a plugin set. Create a class implementing [`PluginSet`](https://github.com/bioinformatics-ua/dicoogle/blob/master/sdk/src/main/java/pt/ua/dicoogle/sdk/PluginSet.java) and apply the 
+`@PluginImplementation` annotation on the class, which allows the plugin framework to inject the new objects.
 
 ### How do plugins access the platform?
 
@@ -29,6 +35,7 @@ public class MyQueryPlugin
 
     // ... other content
 
+    @Override
     void setPlatformProxy(DicooglePlatformInterface platform) {
         this.platform = platform;
     }
@@ -48,7 +55,7 @@ for (SearchResult res: results) {
 
 The outcome is a sequence of search results, which is possibly lazy. You should not traverse the outcome more than once. In order to manipulate the list further, please save the results into a list such as `ArrayList`.
 
-At the moment, plugins that rely on DICOM content are recommended to support a configurable DIM query source, rather than hard-coding "lucene" as the provider.
+At the moment, plugins that rely on DICOM content are recommended to support a configurable DIM query source, rather than hard-coding "lucene" as the provider. Future versions of Dicoogle should provide a means to retrieve the default DIM query source directly from the core platform, as this is a planned feature.
 
 ### How do I access files in storage?
 
@@ -67,8 +74,9 @@ Iterable<StorageInputStream> files = store.at(uri);
 First query the DIM provider for the file with that UID, then retrieve the URI from the search result:
 
 ```java
+String uid = "1.2.3.4";
 QueryInterface dimProvider = this.platform.getQueryProviderByName("lucene", true);
-Iterator<SearchResult>> results = dimProvider.("SOPInstanceUID:1.2.3.4").iterator();
+Iterator<SearchResult>> results = dimProvider.("SOPInstanceUID:" + uid).iterator();
 if (results.hasNext()) {
     SearchResult res = results.next();
     URI uri = res.getURI();
@@ -111,7 +119,70 @@ public void setSettings(ConfigurationHolder configurationHolder) {
     this.uid = uid;
     this.numResources = numResources;
 }
+
+// And don't forget to implement `getSettings()`!
+@Override
+public ConfigurationHolder getSettings() {
+    return this.settings;
+}
 ```
 
 Also note that, in the latest version of Dicoogle, the plugin will be disabled if this method throws an unchecked exception.
 
+### How do I create new web services?
+
+Web services are one of the most flexible ways of expanding Dicoogle with new features. Currently, there are two ways to achieve this:
+
+- *Jetty Servlets* can be created and registered using a plugin of type [`JettyPluginInterface`](https://github.com/bioinformatics-ua/dicoogle/blob/master/sdk/src/main/java/pt/ua/dicoogle/sdk/JettyPluginInterface.java). Create your own servlets (see [`HttpServlet`](https://docs.oracle.com/javaee/7/api/javax/servlet/http/HttpServlet.html)), then attach them into a handler list in `getJettyHandlers`:
+
+```java
+@Override
+public HandlerList getJettyHandlers() {
+
+    // encapsulate servlets into holders, then add them to handlers.
+    ServletContextHandler handler = new ServletContextHandler();
+    handler.setContextPath("/sample");
+    handler.addServlet(new ServletHolder(this.webService), "/hello");
+        
+    // you can retrieve plugin-scoped resources
+    URL url = RSIJettyPlugin.class.getResource("/WEBAPP");
+    String directoryToServeAssets = url.toString();
+        
+    // web app contexts are more appropriate for serving web pages
+    final WebAppContext webpages = new WebAppContext(directoryToServeAssets, "/dashboardSample");
+    webpages.setInitParameter("org.eclipse.jetty.servlet.Default.dirAllowed", "true"); // disables directory listing
+    webpages.setWelcomeFiles(new String[]{"index.html"});
+
+    // add all handlers to a handler list and return it
+    HandlerList l = new HandlerList();
+    l.addHandler(handler);
+    l.addHandler(webpages);
+
+    return l;
+}
+```
+
+- *Rest Service* plugins consider a subset of the Restlet framework API, allowing developers to create and attach simple server resources. Their integration is simpler, although more brittle. A proposal for better Restlet support is currently in review. In the mean time, server resources can be implemented and integrated by creating a new [`ServerResource`](https://restlet.com/technical-resources/restlet-framework/javadocs/2.1/jse/api/org/restlet/resource/ServerResource.html) like this:
+
+```
+public class RSIWebResource extends ServerResource {
+    
+    @Get
+    public Representation test() {
+        StringRepresentation sr = new StringRepresentation("{\"name\":\"rsi\"}");
+        sr.setMediaType(MediaType.APPLICATION_JSON);
+        return sr;
+    }
+    
+    // You can handle all CRUD operations. More information in the Restlet documentation.
+    
+    /** `toString` defines the service endpoint. */
+    @Override
+    public String toString() {
+        return "service/endpoint/test";
+    }
+
+}
+```
+
+In either case, do not forget to register all plugins in the set.
