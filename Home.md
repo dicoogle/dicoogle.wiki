@@ -67,9 +67,18 @@ The `high priority`, `medium priority` and `low priority` labels are disjoint an
 
 Furthermore, we also categorize issues depending on which component the issue relates to: `dicoogle-core`, `sdk` and `webapp`.
 
-### Character Encoding
+### Character Encoding and Code Style
 
 Use UTF-8 character encoding for all source code. Some adjustments in your IDE of choice may be required. Although we do not enforce a particular kind of indentation, please attempt to use the same indentation as the one presented in the same file.
+
+### Web app development
+
+Please consider these additional points when working on the [web application](https://github.com/bioinformatics-ua/dicoogle/tree/master/dicoogle/src/main/resources/webapp):
+
+- Run ESLint by calling `npm run lint` or `gulp lint`. Do _not_ push on errors, and prefer clearing out warning before committing.
+- Prefer using the new ES2015 module format for all files. (`import X from './somewhere'` instead of `const X = require('./somewhere')`, `export default Y` instead of `module.exports = Y`, etc.).
+- If a file uses JSX, please name it with the ".jsx" extension.
+- Use [`dicoogle-client`](https://github.com/bioinformatics-ua/dicoogle-client-js) when communicating with the server.
 
 ### Library Dependencies
 
