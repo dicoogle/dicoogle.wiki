@@ -219,4 +219,4 @@ public class RSIWebResource extends ServerResource {
 }
 ```
 
-In either case, do not forget to register all plugins in the set.
+In either case, do not forget to [register all plugins in the plugin set](https://github.com/bioinformatics-ua/dicoogle/wiki/Plugin-Development#how-are-plugins-registered-into-the-platform).
