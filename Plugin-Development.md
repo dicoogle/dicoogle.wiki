@@ -11,7 +11,7 @@ In order to integrate additional features over Dicoogle, you may create your own
 - **Web User Interface Plugins**, unlike other kinds of plugins, are developed in JavaScript and provide new UI components that are automatically loaded into Dicoogle's web application. For further details, see the [Dicoogle Web Core](https://github.com/bioinformatics-ua/dicoogle/tree/master/webcore/README.md) documentation.
 
 
-_Graphical_ plugins, which were based on Java Swing components, are currently obsolete. For extending the user interface, please develop web plugins instead.
+_Graphical_ plugins, which were based on Java Swing components, are no longer supported. For extending the user interface, please develop web plugins instead.
 
 ## Frequently Asked Questions
 
