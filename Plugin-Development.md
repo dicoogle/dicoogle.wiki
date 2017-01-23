@@ -37,7 +37,7 @@ public class MyPluginSet implements PluginSet {
         logger.info("Initializing My Plugin Set");
 
         // construct all plugins here
-        this.query = new RSIQuery();
+        this.query = new MyQueryProvider();
         
         logger.info("My Plugin Set is ready");
     }
