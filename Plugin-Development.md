@@ -17,10 +17,44 @@ _Graphical_ plugins, which were based on Java Swing components, are no longer su
 
 Here is a list of tasks frequently performed when developing plugins for Dicoogle.
 
-### How are plugins registered in the platform?
+### How are plugins registered into the platform?
 
-As mentioned above, this is done with a plugin set. Create a class implementing [`PluginSet`](https://github.com/bioinformatics-ua/dicoogle/blob/master/sdk/src/main/java/pt/ua/dicoogle/sdk/PluginSet.java) and apply the 
-`@PluginImplementation` annotation on the class, which allows the plugin framework to inject the new objects.
+As mentioned above, this is done with a plugin set. Create a class that implements [`PluginSet`](https://github.com/bioinformatics-ua/dicoogle/blob/master/sdk/src/main/java/pt/ua/dicoogle/sdk/PluginSet.java) and apply the `@PluginImplementation` annotation on the class, which allows the plugin framework to fetch the set from the core platform. The constructors should create one instance of each plugin intended, and the plugin getters should provide an immutable list of plugins. When a plugin set does not provide any plugins of a certain type, the respective getter should return an empty list (such as `Collections.EMPTY_LIST`). Moreover, name getters should provide a simple, unique name for all plugins of that type. For instance, a query provider and indexer can share the same name, but two distinct query providers can not.
+
+```java
+@PluginImplementation
+public class MyPluginSet implements PluginSet {
+    // use slf4j for logging purposes
+    private static final Logger logger = LoggerFactory.getLogger(MyPluginSet.class);
+    
+    // You can list each of our plugins as an attribute to the plugin set
+    private final MyQueryProvider query;
+    
+    // Additional resources may be added here.
+    private ConfigurationHolder settings;
+    
+    public MyPluginSet() throws IOException {
+        logger.info("Initializing My Plugin Set");
+
+        // construct all plugins here
+        this.query = new RSIQuery();
+        
+        logger.info("My Plugin Set is ready");
+    }
+
+    @Override
+    public Collection<QueryInterface> getQueryPlugins() {
+        return Collections.singleton((QueryInterface) this.query);
+    }
+    
+    @Override
+    public String getName() {
+        return "mine";
+    }
+
+    // ... implement the remaining methods
+}
+```
 
 ### How do plugins access the platform?
 
