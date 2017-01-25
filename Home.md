@@ -21,7 +21,7 @@ Welcome to the Dicoogle wiki! This section is used to keep guidelines and tips t
 
 ### Branch naming conventions
 
-We have a convention for naming branches in the original repository, which we enforce to members of PT.UA Bioinformatics or BMD Software. Each branch name is composed of the following:
+We have a convention for naming branches in the original repository, which we enforce to members of UA.PT Bioinformatics or BMD Software. Each branch name is composed of the following:
 
 **category**/_name_
 
@@ -76,6 +76,7 @@ Use UTF-8 character encoding for all source code. Some adjustments in your IDE o
 Please consider these additional points when working on the [web application](https://github.com/bioinformatics-ua/dicoogle/tree/master/dicoogle/src/main/resources/webapp):
 
 - Run ESLint by calling `npm run lint` or `gulp lint`. Do _not_ push on errors, and prefer clearing out warning before committing.
+- Prefer using React Bootstrap components (package `react-bootstrap`) instead of building Bootstrap elements manually.
 - Prefer using the new ES2015 module format for all files. (`import X from './somewhere'` instead of `const X = require('./somewhere')`, `export default Y` instead of `module.exports = Y`, etc.).
 - If a file uses JSX, please name it with the ".jsx" extension.
 - Use [`dicoogle-client`](https://github.com/bioinformatics-ua/dicoogle-client-js) when communicating with the server.
