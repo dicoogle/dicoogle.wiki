@@ -90,3 +90,15 @@ All dependencies are managed through maven. Before adding a new dependency, make
 Use **slf4j** for all logging purposes, rather than interfacing with `java.util.logging` or `log4j` directly. All pieces of advice regarding the use of slf4j apply (see the [FAQ](http://www.slf4j.org/faq.html)).
 Avoid performing concatenations in the logged text (i.e. do _not_ write `logger.info("Status: " + status);`); use template matching instead (e.g. `logger.info("Status: {}", status);`). Do not call `toString()` on the template arguments, as this is done automatically and only when needed.
 Restrict `ERROR` level log instructions to situations where something critical occurred in the application, often associated to bugs in the software, and that should be attended by an administrator.
+
+### Debug
+
+Few developers often have some problems to connect remote debugger and debug plugin code. Just an example, for unix systems:
+
+```
+JAVA_OPTS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005"
+java $JAVA_OPTS -Dlog4j.configurationFile=log4j2.xml -cp "dicoogle.jar" pt.ua.dicoogle.Main -s
+```
+
+Now, the java debugger can be connected remotely using 5005 port.  
+
