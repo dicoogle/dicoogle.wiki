@@ -1,4 +1,6 @@
-This page will describe the latest web service API, and is currently a work in progress. 
+This page will describe the latest web service API.
+
+This page is currently incomplete. In order to have a more complete list of what operations can be made through Dicoogle's web services, please see the JavaScript client's API documentation [here](https://bioinformatics-ua.github.io/dicoogle-client-js/).
 
 ## User Access / Profile
 
@@ -73,6 +75,6 @@ Obtain the list of providers (plugins) installed in the system.
  - _enable_ : Boolean -- whether to only show enabled providers (default is **true**)
 
 Examples:
-http://localhost:9000/#/search?query=antonio
-http://localhost:9000/#/image?SOPInstanceUID=1.2.392.200036.9116.4.1.5055.1166.7.3007.1.131017
-http://localhost:9000/#/dump?SOPInstanceUID=1.2.392.200036.9116.4.1.5055.1166.7.3007.1.131017
+http://localhost:9000/search?query=antonio
+http://localhost:9000/image?SOPInstanceUID=1.2.392.200036.9116.4.1.5055.1166.7.3007.1.131017
+http://localhost:9000/dump?SOPInstanceUID=1.2.392.200036.9116.4.1.5055.1166.7.3007.1.131017
