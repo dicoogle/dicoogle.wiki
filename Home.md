@@ -1,6 +1,6 @@
 Welcome to the Dicoogle wiki! This section is used to keep guidelines and tips to software development related with Dicoogle.
 
-Please visit the [Dicoogle Learning Pack](https://enet4.github.io/dicoogle-learning-pack/) for the comprehensive guides on Dicoogle usage and development.
+Please visit the [Dicoogle Learning Pack](https://enet4.github.io/dicoogle-learning-pack/) for comprehensive guides on Dicoogle usage and development.
 
 # Development guidelines
 
