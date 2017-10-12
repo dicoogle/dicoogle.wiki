@@ -53,7 +53,7 @@ junk/tryingboostrap3
 
 The following list states a small description of this project's issue labels. All collaborators are advised to rely on these definitions.
 
-- `easy` : used for issues that should be easy to resolve (good for undergraduates or outsiders to contribute to Dicoogle)
+- `good first issue` : used for issues that should be easy to resolve (good for undergraduates or outsiders to contribute to Dicoogle)
 - `bug` : should be used for any anomaly present in the project
 - `enhancement` : any improvement or optimization to existing features and code base can be labeled as an enhancement
 - `feature request` : new features not previously established or planned can be posted with this label
