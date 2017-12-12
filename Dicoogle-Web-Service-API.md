@@ -29,10 +29,10 @@ Search the DICOM metadata, perform queries on images.
  - _query_    : String
  - _provider_ : String[]
 
-Sample:  
-`?advq=StudyDate:[20141101 TO 20141103]`  
+Sample:
+`?query=StudyDate:[20141101 TO 20141103]`  
 Expression Combination:  
-`?advq=StudyDate:[20141101 TO 20141103]  AND Modality:CT`  
+`?query=StudyDate:[20141101 TO 20141103]  AND Modality:CT`  
 
 **Result - JSON**:
 
