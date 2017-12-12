@@ -1,3 +1,9 @@
+## This wiki page is no longer maintained!
+ 
+**Please visit the [Dicoogle Learning Pack](https://bioinformatics-ua.github.io/dicoogle-learning-pack/docs/developing-plugins/) for up-to-date guidelines on Plugin Development.**
+
+-----------------------
+
 # Developing Dicoogle Plugins
 
 Dicoogle is extendable in deployment time, thanks to its plugin-based architecture.
