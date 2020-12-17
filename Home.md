@@ -6,14 +6,14 @@ Please visit the [Dicoogle Learning Pack](https://enet4.github.io/dicoogle-learn
 
 ### Main Branches
 
-| Name           | Category           | Description                                        |
-|----------------|--------------------|----------------------------------------------------|
-| master         | Release's Branch   | Dedicated to stable and tested releases            |
-| dev            | Development Branch | Dedicated to tested functionality and new features |
-| other branches |                    | Dedicated to the remaining development stages      |
+| Name           | Category                | Description                                        |
+|----------------|-------------------------|----------------------------------------------------|
+| dev            | Main development Branch | Dedicated to tested functionality and new features |
+| master         | Legacy version Branch   | Dedicated to maintenance of Dicoogle v2            |
+| other branches |                         | Dedicated to the remaining development stages      |
 
 **Add your contribution to a separate branch**
-* Fork your contributions directly from the _dev_ branch
+* Fork your contributions directly from the _dev_ branch (or from _master_ if contributing specifically to Dicoogle v2)
 * Prefer to follow our branch naming conventions
 * Always check for pre-existing branches that might be suitable to hold your contributions
 
@@ -41,13 +41,13 @@ The name should be concise, and directly represent what the branch solves.
 
 Some examples:
 
-bug/issue234
+`bug/issue234`
 
-bug/fixeditdb
+`bug/fixeditdb`
 
-new/statistics
+`new/statistics`
 
-junk/tryingboostrap3
+`junk/tryingboostrap3`
 
 ### Issue Label Conventions
 
@@ -77,10 +77,11 @@ Use UTF-8 character encoding for all source code. Some adjustments in your IDE o
 
 Please consider these additional points when working on the [web application](https://github.com/bioinformatics-ua/dicoogle/tree/master/dicoogle/src/main/resources/webapp):
 
-- Run ESLint by calling `npm run lint` or `gulp lint`. Do _not_ push on errors, and prefer clearing out warning before committing.
+- Run ESLint by calling `npm run lint` or `gulp lint`. Do _not_ push on errors, and prefer clearing out warnings before committing.
 - Prefer using React Bootstrap components (package `react-bootstrap`) instead of building Bootstrap elements manually.
 - Prefer using the new ES2015 module format for all files. (`import X from './somewhere'` instead of `const X = require('./somewhere')`, `export default Y` instead of `module.exports = Y`, etc.).
 - If a file uses JSX, please name it with the ".jsx" extension.
+- For new React components, please prefer writing them as classes or pure functions. `React.createClass` or `createReactClass` is being phased out.
 - Use [`dicoogle-client`](https://github.com/bioinformatics-ua/dicoogle-client-js) when communicating with the server.
 
 ### Library Dependencies
@@ -90,12 +91,25 @@ All dependencies are managed through maven. Before adding a new dependency, make
 ### Logging
 
 Use **slf4j** for all logging purposes, rather than interfacing with `java.util.logging` or `log4j` directly. All pieces of advice regarding the use of slf4j apply (see the [FAQ](http://www.slf4j.org/faq.html)).
-Avoid performing concatenations in the logged text (i.e. do _not_ write `logger.info("Status: " + status);`); use template matching instead (e.g. `logger.info("Status: {}", status);`). Do not call `toString()` on the template arguments, as this is done automatically and only when needed.
+
+Avoid performing concatenations in the logged text. Do _not_ write:
+
+```java 
+logger.info("Status: " + status.toString());  // DO NOT WRITE THIS
+```
+
+Use template matching instead:
+
+```java
+logger.info("Status: {}", status);  // OK
+```
+
+Do not call `toString()` on the template arguments, as this is done automatically and only when needed.
 Restrict `ERROR` level log instructions to situations where something critical occurred in the application, often associated to bugs in the software, and that should be attended by an administrator.
 
 ### Debug
 
-Few developers often have some problems to connect remote debugger and debug plugin code. Just an example, for unix systems:
+Few developers often have some problems to connect remote debugger and debug plugin code. Just an example, for Unix systems:
 
 ```
 JAVA_OPTS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005"
