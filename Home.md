@@ -36,6 +36,7 @@ The possible categories are listed below.
 | new | New features being added |
 | wip | Works in progress - Big features that take long to implement and will probably hang there |
 | junk| Throwaway branch, created for experiments |
+| releases| Keep the oldest releases, that may be mantained, such as `releases/2.5.X` |
 
 The name should be concise, and directly represent what the branch solves.
 
