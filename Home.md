@@ -9,17 +9,20 @@ Please visit the [Dicoogle Learning Pack](https://enet4.github.io/dicoogle-learn
 | Name           | Category                | Description                                        |
 |----------------|-------------------------|----------------------------------------------------|
 | dev            | Main development Branch | Dedicated to tested functionality and new features |
-| master         | Legacy version Branch   | Dedicated to maintenance of Dicoogle v2            |
+| master         | Main security Branch    | Dedicated to critical fixes                        |
+| release/2.X    | Legacy version Branch   | Dedicated to maintenance of Dicoogle v2            |
 | other branches |                         | Dedicated to the remaining development stages      |
 
 **Add your contribution to a separate branch**
-* Fork your contributions directly from the _dev_ branch (or from _master_ if contributing specifically to Dicoogle v2)
+* Branch your contributions directly from one of these branches:
+   - `dev` in the majority of cases;
+   - `master` if contributing with a critical fix which needs to be patched upstream ahead of content merged upstream;
+   - `release/2.X` if contributing specifically to Dicoogle v2.
 * Prefer to follow our branch naming conventions
 * Always check for pre-existing branches that might be suitable to hold your contributions
 
-**If you're a collaborator, do not merge your contributions directly to /_dev_ or /_master_**
+**Even if you're a collaborator, do not commit your contributions directly to /_dev_ or /_master_**
 * Always create a pull request, other peers will test and merge your contributions
-* Pull requests should always target /_dev_
 
 ### Branch naming conventions
 
